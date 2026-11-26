@@ -22,7 +22,6 @@ import { Input } from '@/components/ui/input'
 import { cn } from '@/lib/utils'
 import {
   COMMANDS_URL,
-  SAVED_COMMANDS,
   fetcher,
   parseCommands,
   type CommandEntry,
@@ -205,11 +204,12 @@ export function CommandsBrowser() {
   const [expanded, setExpanded] = useState<Set<string>>(() => new Set())
 
   const { data, error, isLoading } = useSWR(COMMANDS_URL, fetcher, {
-    fallbackData: SAVED_COMMANDS,
-    revalidateOnFocus: false,
+    fallbackData: {},
+    revalidateOnFocus: true,
+    revalidateIfStale: true,
   })
 
-  const extensions = parseCommands(data ?? SAVED_COMMANDS)
+  const extensions = parseCommands(data ?? {})
     .map((extension) => ({
       ...extension,
       commands: [...extension.commands].sort((a, b) => a.name.localeCompare(b.name)),
@@ -294,7 +294,7 @@ export function CommandsBrowser() {
         <div className="min-w-0">
       <p className="mb-4 flex min-h-5 items-center justify-between text-xs text-muted-foreground">
         <span>{showLoading ? 'Loading commands…' : `${total} command${total === 1 ? '' : 's'}`}</span>
-        {error && <span className="text-primary/80">saved catalog</span>}
+        {error && <span className="text-primary/80">bot API unavailable</span>}
       </p>
       <div>
         <AnimatePresence mode="wait">

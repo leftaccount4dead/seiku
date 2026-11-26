@@ -8,6 +8,7 @@ export async function GET() {
   try {
     const response = await fetch(`${apiUrl.replace(/\/+$/, '')}/commands`, {
       cache: 'no-store',
+      signal: AbortSignal.timeout(5000),
     })
     const data = await response.json()
     return NextResponse.json(data, { status: response.status })
