@@ -74,6 +74,28 @@
   --sidebar-ring: oklch(0.72 0.14 235);
 }
 
+:root,
+.dark {
+  --background: oklch(0.075 0.008 255);
+  --card: oklch(0.13 0.016 250);
+  --popover: oklch(0.15 0.016 250);
+  --primary: oklch(0.69 0.12 240);
+  --primary-foreground: oklch(0.1 0.018 250);
+  --secondary: oklch(0.18 0.018 250);
+  --muted: oklch(0.15 0.014 250);
+  --accent: oklch(0.69 0.12 240);
+  --accent-foreground: oklch(0.1 0.018 250);
+  --border: oklch(0.25 0.018 250);
+  --input: oklch(0.25 0.018 250);
+  --ring: oklch(0.69 0.12 240);
+  --sidebar: oklch(0.11 0.012 255);
+  --sidebar-primary: oklch(0.69 0.12 240);
+  --sidebar-accent: oklch(0.18 0.018 250);
+  --sidebar-border: oklch(0.25 0.018 250);
+  --sidebar-ring: oklch(0.69 0.12 240);
+  --radius: 0.8rem;
+}
+
 @theme inline {
   --font-sans: 'Geist', 'Geist Fallback';
   --font-mono: 'Geist Mono', 'Geist Mono Fallback';
@@ -121,14 +143,30 @@
   }
   body {
     @apply bg-background text-foreground;
-    background-image: linear-gradient(180deg, oklch(0.12 0.008 255 / 0.44), transparent 34rem);
+    background-image:
+      radial-gradient(ellipse 44rem 32rem at 78% -8%, oklch(0.28 0.075 245 / 0.13), transparent 72%),
+      linear-gradient(180deg, oklch(0.12 0.025 250 / 0.24), transparent 34rem);
     background-attachment: fixed;
   }
 }
 
-.hero-lines {
-  background-image: repeating-linear-gradient(168deg, transparent 0 23px, oklch(0.8 0.1 235 / 0.055) 24px, transparent 25px 34px);
-  mask-image: linear-gradient(90deg, transparent, black 16%, black 82%, transparent);
+.preview-halo {
+  background: radial-gradient(ellipse at 58% 48%, oklch(0.36 0.11 245 / 0.17), transparent 68%);
+  filter: blur(36px);
+}
+
+.feature-tile {
+  border: 1px solid oklch(1 0 0 / 0.075);
+  border-radius: 0.9rem;
+  background: linear-gradient(145deg, oklch(0.18 0.018 250 / 0.66), oklch(0.12 0.008 250 / 0.52));
+  box-shadow: inset 0 1px 0 oklch(1 0 0 / 0.035);
+  transition: transform 180ms ease, border-color 180ms ease, background-color 180ms ease;
+}
+
+.feature-tile:hover {
+  transform: translateY(-2px);
+  border-color: oklch(0.74 0.12 238 / 0.25);
+  background-color: oklch(0.17 0.016 250 / 0.78);
 }
 
 .page-enter {

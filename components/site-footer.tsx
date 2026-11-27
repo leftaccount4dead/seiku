@@ -6,7 +6,7 @@ import seikuIcon from '../Untitled.png'
 export function SiteFooter() {
   return (
     <footer className="border-t border-border/70 bg-background/70">
-      <div className="mx-auto max-w-5xl px-4 py-10 sm:px-6">
+      <div className="mx-auto max-w-7xl px-5 py-9 sm:px-8 lg:px-10">
         <div className="flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
           <div className="flex items-center gap-2.5">
             <span className="relative block size-8 overflow-hidden rounded-lg border border-border/80">

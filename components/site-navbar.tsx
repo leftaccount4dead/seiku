@@ -22,15 +22,15 @@ export function SiteNavbar() {
       initial={{ y: -16, opacity: 0 }}
       animate={{ y: 0, opacity: 1 }}
       transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
-      className="fixed inset-x-0 top-0 z-50 border-b border-border/70 bg-background/85 px-4 backdrop-blur-xl sm:px-8"
+      className="fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-6"
     >
-      <nav aria-label="Main navigation" className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-5">
+      <nav aria-label="Main navigation" className="mx-auto flex h-14 max-w-6xl items-center justify-between gap-3 rounded-2xl border border-white/[0.09] bg-background/85 px-3 shadow-[0_16px_50px_-38px_oklch(0.58_0.18_240_/_0.55),inset_0_1px_0_oklch(1_0_0_/_0.045)] backdrop-blur-2xl sm:gap-5 sm:px-5">
         <Link
           href="/"
           aria-label="Seiku home"
           className="group flex shrink-0 items-center gap-2.5"
         >
-          <span className="relative block size-9 overflow-hidden rounded-xl border border-border/80 transition-transform duration-200 group-hover:scale-105">
+          <span className="relative block size-9 overflow-hidden rounded-full border border-primary/25 transition-transform duration-200 group-hover:scale-105">
             <Image
               src={seikuIcon}
               alt="Seiku bot icon"
@@ -47,7 +47,7 @@ export function SiteNavbar() {
           {links.map((link) => {
             const active = !link.external && pathname === link.href
             const className = cn(
-              'relative rounded-md px-2.5 py-2 text-xs font-medium capitalize transition-colors duration-200 sm:px-3.5 sm:text-sm',
+              'relative rounded-full px-2.5 py-2 text-xs font-medium capitalize transition-colors duration-200 sm:px-3.5 sm:text-sm',
               active
                 ? 'bg-secondary text-foreground'
                 : 'text-muted-foreground hover:text-foreground',
@@ -75,7 +75,7 @@ export function SiteNavbar() {
           target="_blank"
           rel="noopener noreferrer"
           aria-label="Join the support server on Discord"
-          className="group flex h-9 shrink-0 items-center justify-center gap-2 rounded-md bg-primary px-3 text-xs font-medium text-primary-foreground transition-colors hover:bg-primary/90 sm:px-4 sm:text-sm"
+          className="group flex h-9 shrink-0 items-center justify-center gap-2 rounded-full bg-primary px-3 text-xs font-medium text-primary-foreground shadow-[0_8px_24px_-12px_oklch(0.58_0.18_240_/_0.8)] transition-colors hover:bg-primary/90 sm:px-4 sm:text-sm"
         >
           <Image
             src="/discord-white.png"
