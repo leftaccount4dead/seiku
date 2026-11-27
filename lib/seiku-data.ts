@@ -1,5 +1,5 @@
 export const INVITE_URL = process.env.NEXT_PUBLIC_SEIKU_INVITE_URL ?? ''
-export const SUPPORT_URL = 'https://discord.gg/kgfmjpuUJ8'
+export const SUPPORT_URL = 'https://discord.gg/rsStcVR4Mf'
 export const DOCS_URL = process.env.NEXT_PUBLIC_SEIKU_DOCS_URL ?? ''
 
 export const COMMANDS_URL = '/api/commands'
