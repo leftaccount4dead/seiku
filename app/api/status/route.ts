@@ -1,12 +1,15 @@
 import { NextResponse } from 'next/server'
+import { describeFetchError, fetchErrorCode, getBotApiTarget } from '@/lib/bot-api'
 
 export const dynamic = 'force-dynamic'
+export const maxDuration = 15
 
 export async function GET() {
-  const apiUrl = process.env.BOT_API_URL?.replace(/\/+$/, '')
+  const target = getBotApiTarget('/health')
   const checkedAt = new Date().toISOString()
 
-  if (!apiUrl) {
+  if (!target) {
+    console.error('[Seiku API] BOT_API_URL is missing or invalid; expected an http(s) URL.')
     return NextResponse.json({
       ok: false,
       latency_ms: null,
@@ -16,15 +19,16 @@ export async function GET() {
         httpStatus: null,
         checkedAt,
         lastSuccessfulFetch: null,
-        error: 'BOT_API_URL is not configured.',
+        upstream: null,
+        error: 'BOT_API_URL is missing or is not a valid HTTP(S) URL.',
       },
     }, { status: 503 })
   }
 
   try {
-    const response = await fetch(`${apiUrl}/health`, {
+    const response = await fetch(target.requestUrl, {
       cache: 'no-store',
-      signal: AbortSignal.timeout(8000),
+      signal: AbortSignal.timeout(12_000),
     })
     const body: unknown = await response.json().catch(() => null)
     const data = body && typeof body === 'object' ? body as Record<string, unknown> : null
@@ -46,11 +50,19 @@ export async function GET() {
         httpStatus: response.status,
         checkedAt,
         lastSuccessfulFetch: healthy ? checkedAt : null,
+        upstream: target.safeTarget,
         error,
       },
     }, { status: response.status })
   } catch (cause) {
-    const timedOut = cause instanceof Error && cause.name === 'TimeoutError'
+    const detail = describeFetchError(cause)
+    const errorCode = fetchErrorCode(cause)
+    const timedOut = errorCode === 'TIMEOUT' || errorCode === 'UND_ERR_CONNECT_TIMEOUT'
+    console.error('[Seiku API] health request failed', JSON.stringify({
+      target: target.safeTarget,
+      error: detail,
+    }))
+
     return NextResponse.json({
       ok: false,
       latency_ms: null,
@@ -60,9 +72,11 @@ export async function GET() {
         httpStatus: timedOut ? 504 : 503,
         checkedAt,
         lastSuccessfulFetch: null,
+        upstream: target.safeTarget,
+        errorCode,
         error: timedOut
-          ? 'The bot API did not respond within 8 seconds.'
-          : cause instanceof Error ? cause.message : 'The bot API could not be reached.',
+          ? `The bot API connection timed out${errorCode ? ` (${errorCode})` : ''}. Check the Vercel function logs for the socket-level cause.`
+          : `The bot API request failed${errorCode ? ` (${errorCode})` : ''}. Check the Vercel function logs for the socket-level cause.`,
       },
     }, { status: timedOut ? 504 : 503 })
   }

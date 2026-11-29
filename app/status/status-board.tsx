@@ -15,6 +15,8 @@ type StatusData = {
     httpStatus: number | null
     checkedAt: string
     lastSuccessfulFetch: string | null
+    upstream: string | null
+    errorCode?: string | null
     error: string | null
   }
 }
@@ -212,6 +214,10 @@ export function StatusBoard() {
               <div>
                 <dt className="text-muted-foreground">HTTP status</dt>
                 <dd className="mt-1 font-medium">{data?.diagnostic?.httpStatus ?? 'No response'}</dd>
+              </div>
+              <div>
+                <dt className="text-muted-foreground">Upstream target</dt>
+                <dd className="mt-1 break-all font-medium">{data?.diagnostic?.upstream ?? 'Not configured'}</dd>
               </div>
               <div>
                 <dt className="text-muted-foreground">Returned guild count</dt>
