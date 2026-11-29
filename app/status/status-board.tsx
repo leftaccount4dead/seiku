@@ -1,9 +1,28 @@
 'use client'
 
+import { useEffect, useState } from 'react'
 import useSWR from 'swr'
 import { motion, AnimatePresence } from 'motion/react'
-import { STATUS_URL, fetcher } from '@/lib/seiku-data'
+import { STATUS_URL } from '@/lib/seiku-data'
 import { cn } from '@/lib/utils'
+
+type StatusData = {
+  ok: boolean
+  latency_ms: number | null
+  guilds: number | null
+  diagnostic?: {
+    state: string
+    httpStatus: number | null
+    checkedAt: string
+    lastSuccessfulFetch: string | null
+    error: string | null
+  }
+}
+
+const fetchStatus = async (url: string): Promise<StatusData> => {
+  const response = await fetch(url)
+  return response.json()
+}
 
 function Skeleton({ className }: { className?: string }) {
   return <div className={cn('animate-pulse rounded-md bg-muted/60', className)} />
@@ -83,15 +102,35 @@ function LoadingSkeleton() {
 }
 
 export function StatusBoard() {
-  const { data, error, isLoading } = useSWR(STATUS_URL, fetcher, {
+  const { data, error, isLoading } = useSWR<StatusData>(STATUS_URL, fetchStatus, {
     refreshInterval: 30_000,
     revalidateOnFocus: false,
   })
-  const online = !error && Boolean(data?.ok)
-  const latency = Number(data?.latency_ms)
-  const latencyLabel = Number.isFinite(latency) ? `${Math.round(latency)}ms` : '—'
-  const guildCount = Number(data?.guilds)
-  const guildLabel = Number.isFinite(guildCount) ? guildCount.toLocaleString() : '—'
+  const [lastSuccessfulFetch, setLastSuccessfulFetch] = useState<string | null>(null)
+
+  useEffect(() => {
+    if (data?.ok && data.diagnostic?.lastSuccessfulFetch) {
+      setLastSuccessfulFetch(data.diagnostic.lastSuccessfulFetch)
+    }
+  }, [data?.ok, data?.diagnostic?.lastSuccessfulFetch])
+
+  const online = !error && data?.ok === true
+  const latencyLabel = typeof data?.latency_ms === 'number' && Number.isFinite(data.latency_ms)
+    ? `${Math.round(data.latency_ms)}ms`
+    : '—'
+  const guildLabel = typeof data?.guilds === 'number' && Number.isFinite(data.guilds)
+    ? data.guilds.toLocaleString()
+    : '—'
+  const diagnosticState = error ? 'offline' : data?.diagnostic?.state ?? 'offline'
+  const statusLabel = {
+    online: 'Connected',
+    timeout: 'Timed out',
+    auth_failure: 'Authentication failure',
+    server_error: 'Server error',
+    configuration_error: 'Configuration error',
+    offline: 'Offline',
+  }[diagnosticState] ?? 'Offline'
+  const diagnosticError = data?.diagnostic?.error ?? (error instanceof Error ? error.message : null)
 
   return (
     <AnimatePresence mode="wait">
@@ -148,9 +187,42 @@ export function StatusBoard() {
           <div className="mt-4 rounded-md border border-border/70 bg-card/50 p-5">
             <p className="font-medium">{online ? 'Connected to Discord' : 'No live connection'}</p>
             <p className="mt-1 text-sm text-muted-foreground">
-              {isLoading ? 'Checking Seiku health…' : error ? 'The Seiku health endpoint could not be reached.' : `${guildLabel} servers connected`}
+              {isLoading
+                ? 'Checking Seiku health…'
+                : diagnosticError ?? (online ? `${guildLabel} servers connected` : 'The bot API could not be reached.')}
             </p>
           </div>
+
+          {/* Temporary diagnostics; remove this section after deployment verification. */}
+          <section aria-label="Temporary API diagnostics" className="mt-8 rounded-md border border-border/70 bg-card/40 p-5">
+            <h2 className="text-sm font-semibold">API diagnostics</h2>
+            <dl className="mt-4 grid gap-x-8 gap-y-4 text-sm sm:grid-cols-2">
+              <div>
+                <dt className="text-muted-foreground">API connection</dt>
+                <dd className={cn('mt-1 font-medium', online ? 'text-primary' : 'text-foreground')}>
+                  {isLoading ? 'Loading' : statusLabel}
+                </dd>
+              </div>
+              <div>
+                <dt className="text-muted-foreground">Last successful fetch</dt>
+                <dd className="mt-1 font-medium">
+                  {lastSuccessfulFetch ? new Date(lastSuccessfulFetch).toLocaleString() : 'None this session'}
+                </dd>
+              </div>
+              <div>
+                <dt className="text-muted-foreground">HTTP status</dt>
+                <dd className="mt-1 font-medium">{data?.diagnostic?.httpStatus ?? 'No response'}</dd>
+              </div>
+              <div>
+                <dt className="text-muted-foreground">Returned guild count</dt>
+                <dd className="mt-1 font-medium">{guildLabel}</dd>
+              </div>
+              <div className="sm:col-span-2">
+                <dt className="text-muted-foreground">Error</dt>
+                <dd className="mt-1 break-words font-medium">{diagnosticError ?? 'None'}</dd>
+              </div>
+            </dl>
+          </section>
         </motion.div>
       )}
     </AnimatePresence>

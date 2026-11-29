@@ -1,0 +1,652 @@
+{
+  "Configuration": {
+    "settings": {
+      "aliases": []
+    }
+  },
+  "Developer": {
+    "allowconnect": {
+      "aliases": [
+        "ac"
+      ]
+    },
+    "connect": {
+      "aliases": []
+    },
+    "connectguide": {
+      "aliases": []
+    },
+    "deleteapikey": {
+      "aliases": []
+    },
+    "generateapikey": {
+      "aliases": []
+    },
+    "listapikeys": {
+      "aliases": []
+    },
+    "o blacklist": {
+      "aliases": []
+    },
+    "o dm": {
+      "aliases": []
+    },
+    "o grant": {
+      "aliases": []
+    },
+    "o py": {
+      "aliases": []
+    },
+    "o reload": {
+      "aliases": []
+    },
+    "o setstatus": {
+      "aliases": []
+    },
+    "o staff": {
+      "aliases": []
+    },
+    "o sync": {
+      "aliases": []
+    },
+    "o update": {
+      "aliases": []
+    },
+    "reseteco": {
+      "aliases": []
+    }
+  },
+  "Fun": {
+    "8ball": {
+      "aliases": []
+    },
+    "animal": {
+      "aliases": []
+    },
+    "asciify": {
+      "aliases": []
+    },
+    "coinflip": {
+      "aliases": []
+    },
+    "emojimix": {
+      "aliases": []
+    },
+    "hotcalc": {
+      "aliases": []
+    },
+    "howautistic": {
+      "aliases": []
+    },
+    "howgay": {
+      "aliases": []
+    },
+    "lyrics": {
+      "aliases": []
+    },
+    "math": {
+      "aliases": []
+    },
+    "nitro": {
+      "aliases": []
+    },
+    "ppsize": {
+      "aliases": []
+    },
+    "rate": {
+      "aliases": []
+    },
+    "ship": {
+      "aliases": []
+    },
+    "urban": {
+      "aliases": []
+    }
+  },
+  "Games": {
+    "games blackjack": {
+      "aliases": []
+    },
+    "games cookie": {
+      "aliases": []
+    },
+    "games rps": {
+      "aliases": []
+    },
+    "games snake": {
+      "aliases": []
+    },
+    "games tictactoe": {
+      "aliases": []
+    },
+    "games typeracer": {
+      "aliases": []
+    }
+  },
+  "Music": {
+    "lastfm artist": {
+      "aliases": []
+    },
+    "lastfm friends add": {
+      "aliases": []
+    },
+    "lastfm friends list": {
+      "aliases": []
+    },
+    "lastfm friends remove": {
+      "aliases": []
+    },
+    "lastfm nowplaying": {
+      "aliases": []
+    },
+    "lastfm profile": {
+      "aliases": []
+    },
+    "lastfm set": {
+      "aliases": []
+    },
+    "lastfm unset": {
+      "aliases": []
+    },
+    "statsfm nowplaying": {
+      "aliases": []
+    },
+    "statsfm profile": {
+      "aliases": []
+    },
+    "statsfm set": {
+      "aliases": []
+    },
+    "statsfm unset": {
+      "aliases": []
+    }
+  },
+  "Roleplay": {
+    "roleplay baka": {
+      "aliases": []
+    },
+    "roleplay bite": {
+      "aliases": []
+    },
+    "roleplay cry": {
+      "aliases": []
+    },
+    "roleplay cuddle": {
+      "aliases": []
+    },
+    "roleplay feed": {
+      "aliases": []
+    },
+    "roleplay handhold": {
+      "aliases": []
+    },
+    "roleplay handshake": {
+      "aliases": []
+    },
+    "roleplay highfive": {
+      "aliases": []
+    },
+    "roleplay hug": {
+      "aliases": []
+    },
+    "roleplay kick": {
+      "aliases": []
+    },
+    "roleplay kiss": {
+      "aliases": []
+    },
+    "roleplay pat": {
+      "aliases": []
+    },
+    "roleplay peck": {
+      "aliases": []
+    },
+    "roleplay poke": {
+      "aliases": []
+    },
+    "roleplay punch": {
+      "aliases": []
+    },
+    "roleplay shoot": {
+      "aliases": []
+    },
+    "roleplay slap": {
+      "aliases": []
+    }
+  },
+  "ServerManagement": {
+    "avatar": {
+      "aliases": []
+    },
+    "banner": {
+      "aliases": []
+    },
+    "discord avatarhistory": {
+      "aliases": []
+    },
+    "discord randomserver": {
+      "aliases": []
+    },
+    "discord user": {
+      "aliases": []
+    },
+    "prefix": {
+      "aliases": []
+    },
+    "purge": {
+      "aliases": []
+    },
+    "serveravatar": {
+      "aliases": []
+    }
+  },
+  "Social": {
+    "bio ammolol": {
+      "aliases": []
+    },
+    "bio emogirls": {
+      "aliases": []
+    },
+    "bio gunslol": {
+      "aliases": []
+    },
+    "discord2roblox": {
+      "aliases": []
+    },
+    "fortnite shop": {
+      "aliases": []
+    },
+    "github user": {
+      "aliases": []
+    },
+    "instagram repost": {
+      "aliases": []
+    },
+    "instagram user": {
+      "aliases": []
+    },
+    "medaltv repost": {
+      "aliases": []
+    },
+    "minecraft randomserver": {
+      "aliases": []
+    },
+    "minecraft user": {
+      "aliases": []
+    },
+    "osu user": {
+      "aliases": []
+    },
+    "pinterest pin": {
+      "aliases": []
+    },
+    "pinterest search image": {
+      "aliases": []
+    },
+    "reddit user": {
+      "aliases": []
+    },
+    "roblox avatar": {
+      "aliases": []
+    },
+    "roblox avatars": {
+      "aliases": []
+    },
+    "roblox calctax": {
+      "aliases": []
+    },
+    "roblox template": {
+      "aliases": []
+    },
+    "roblox user": {
+      "aliases": []
+    },
+    "roblox2discord": {
+      "aliases": []
+    },
+    "snapchat user": {
+      "aliases": []
+    },
+    "telegram user": {
+      "aliases": []
+    },
+    "tiktok repost": {
+      "aliases": []
+    },
+    "tiktok trending": {
+      "aliases": []
+    },
+    "tiktok user": {
+      "aliases": []
+    },
+    "x post": {
+      "aliases": []
+    },
+    "youtube search": {
+      "aliases": []
+    },
+    "youtube short": {
+      "aliases": []
+    }
+  },
+  "Stats": {
+    "eco bank deposit": {
+      "aliases": []
+    },
+    "eco bank expand": {
+      "aliases": []
+    },
+    "eco bank withdraw": {
+      "aliases": []
+    },
+    "eco blackjack": {
+      "aliases": []
+    },
+    "eco bonus": {
+      "aliases": []
+    },
+    "eco coinflip": {
+      "aliases": []
+    },
+    "eco cooldowns": {
+      "aliases": []
+    },
+    "eco daily": {
+      "aliases": []
+    },
+    "eco fish": {
+      "aliases": []
+    },
+    "eco inventory use": {
+      "aliases": []
+    },
+    "eco inventory view": {
+      "aliases": []
+    },
+    "eco leaderboard": {
+      "aliases": []
+    },
+    "eco mines": {
+      "aliases": []
+    },
+    "eco pay": {
+      "aliases": []
+    },
+    "eco rob": {
+      "aliases": []
+    },
+    "eco towers": {
+      "aliases": []
+    },
+    "eco vote": {
+      "aliases": []
+    },
+    "eco wallet": {
+      "aliases": []
+    },
+    "eco work": {
+      "aliases": []
+    }
+  },
+  "Utility": {
+    "about": {
+      "aliases": []
+    },
+    "afk": {
+      "aliases": []
+    },
+    "ask chatgpt": {
+      "aliases": []
+    },
+    "ask claude": {
+      "aliases": []
+    },
+    "ask destroylonely": {
+      "aliases": []
+    },
+    "ask imagine": {
+      "aliases": []
+    },
+    "ask llama": {
+      "aliases": []
+    },
+    "ask locate": {
+      "aliases": []
+    },
+    "avatar": {
+      "aliases": [
+        "av"
+      ]
+    },
+    "banner": {
+      "aliases": []
+    },
+    "base64 decode": {
+      "aliases": []
+    },
+    "base64 encode": {
+      "aliases": []
+    },
+    "brave image": {
+      "aliases": []
+    },
+    "bypass": {
+      "aliases": []
+    },
+    "channelinfo": {
+      "aliases": [
+        "ci"
+      ]
+    },
+    "clearsnipe": {
+      "aliases": [
+        "cs"
+      ]
+    },
+    "commandcount": {
+      "aliases": []
+    },
+    "convert audio2voicemessage": {
+      "aliases": []
+    },
+    "convert discorduser2id": {
+      "aliases": []
+    },
+    "convert image2gif": {
+      "aliases": []
+    },
+    "convert youtube2mp3": {
+      "aliases": []
+    },
+    "convert youtube2mp4": {
+      "aliases": []
+    },
+    "crypto bitcoin address": {
+      "aliases": []
+    },
+    "crypto bitcoin price": {
+      "aliases": []
+    },
+    "crypto ethereum address": {
+      "aliases": []
+    },
+    "crypto ethereum price": {
+      "aliases": []
+    },
+    "crypto litecoin address": {
+      "aliases": []
+    },
+    "crypto litecoin price": {
+      "aliases": []
+    },
+    "discordstatus": {
+      "aliases": []
+    },
+    "dump": {
+      "aliases": []
+    },
+    "editsnipe": {
+      "aliases": [
+        "esnipe",
+        "es"
+      ]
+    },
+    "embed": {
+      "aliases": []
+    },
+    "embedusage": {
+      "aliases": []
+    },
+    "emoji": {
+      "aliases": []
+    },
+    "get banner": {
+      "aliases": []
+    },
+    "get pfp": {
+      "aliases": []
+    },
+    "google lens": {
+      "aliases": []
+    },
+    "google search": {
+      "aliases": []
+    },
+    "google translate": {
+      "aliases": []
+    },
+    "help": {
+      "aliases": []
+    },
+    "invite": {
+      "aliases": []
+    },
+    "me": {
+      "aliases": []
+    },
+    "media blur": {
+      "aliases": []
+    },
+    "media caption": {
+      "aliases": []
+    },
+    "media speechbubble": {
+      "aliases": []
+    },
+    "membercount": {
+      "aliases": [
+        "mc"
+      ]
+    },
+    "ping": {
+      "aliases": []
+    },
+    "pm2": {
+      "aliases": []
+    },
+    "premium buy": {
+      "aliases": []
+    },
+    "premium perks": {
+      "aliases": []
+    },
+    "reviewdb": {
+      "aliases": []
+    },
+    "roleinfo": {
+      "aliases": [
+        "ri"
+      ]
+    },
+    "saucenao": {
+      "aliases": []
+    },
+    "say": {
+      "aliases": []
+    },
+    "selfembed builder": {
+      "aliases": []
+    },
+    "selfembed delete": {
+      "aliases": []
+    },
+    "selfembed edit": {
+      "aliases": []
+    },
+    "selfembed list": {
+      "aliases": []
+    },
+    "selfembed load": {
+      "aliases": []
+    },
+    "serverinfo": {
+      "aliases": [
+        "si"
+      ]
+    },
+    "servers": {
+      "aliases": []
+    },
+    "shazam": {
+      "aliases": []
+    },
+    "snipe": {
+      "aliases": [
+        "s"
+      ]
+    },
+    "soundcloud track": {
+      "aliases": []
+    },
+    "spotify link": {
+      "aliases": []
+    },
+    "spotify player": {
+      "aliases": []
+    },
+    "spotify track": {
+      "aliases": []
+    },
+    "support": {
+      "aliases": []
+    },
+    "tags create": {
+      "aliases": []
+    },
+    "tags delete": {
+      "aliases": []
+    },
+    "tags edit": {
+      "aliases": []
+    },
+    "tags list": {
+      "aliases": []
+    },
+    "tags send": {
+      "aliases": []
+    },
+    "timezone set": {
+      "aliases": []
+    },
+    "timezone view": {
+      "aliases": []
+    },
+    "tts": {
+      "aliases": []
+    },
+    "uptime": {
+      "aliases": []
+    },
+    "usercount": {
+      "aliases": []
+    },
+    "userinfo": {
+      "aliases": [
+        "ui"
+      ]
+    },
+    "website screenshot": {
+      "aliases": []
+    }
+  }
+}
