@@ -2,11 +2,34 @@ import 'server-only'
 import { and, asc, desc, eq, gte, notInArray, sql } from 'drizzle-orm'
 import { db } from '@/lib/db'
 import { botCommands, botStats, botStatsHistory, dashboardCommandSettings, dashboardServers, siteSettings } from '@/lib/db/schema'
+import type { SiteSettings } from '@/lib/db/schema'
 import { decryptSecret } from '@/lib/crypto'
 import { fetchBotStats } from '@/lib/discord'
 
 const REFRESH_MS = 5 * 60 * 1000
 export const DEFAULT_SUPPORT_SERVER_URL = 'https://discord.gg/UCc8HJgU8R'
+
+// Content pages must still render when Postgres is unreachable or unmigrated
+// (for example on a fresh deployment). Fall back to the seeded defaults.
+const reportedFallbacks = new Set<string>()
+
+function reportFallback(scope: string, error: unknown) {
+  const key = `${scope}:${error instanceof Error ? error.message : String(error)}`
+  if (reportedFallbacks.has(key)) return
+  reportedFallbacks.add(key)
+  console.error(`[seiku] ${scope} unavailable; serving defaults`, error)
+}
+
+export const DEFAULT_SITE_SETTINGS: SiteSettings = {
+  id: 1,
+  botName: 'Seiku',
+  tagline: 'Moderation, automod, embeds, and tickets for Discord servers that take themselves seriously.',
+  botInviteUrl: '',
+  supportServerUrl: DEFAULT_SUPPORT_SERVER_URL,
+  prefix: '!',
+  botTokenEncrypted: null,
+  updatedAt: new Date(0),
+}
 
 export type PublicStats = {
   guildCount: number
@@ -19,8 +42,13 @@ export type PublicStats = {
 }
 
 export async function getSettings() {
-  const [row] = await db.select().from(siteSettings).where(eq(siteSettings.id, 1))
-  return row
+  try {
+    const [row] = await db.select().from(siteSettings).where(eq(siteSettings.id, 1))
+    return row ?? { ...DEFAULT_SITE_SETTINGS }
+  } catch (error) {
+    reportFallback('site settings', error)
+    return { ...DEFAULT_SITE_SETTINGS }
+  }
 }
 
 export async function getPublicSettings() {
@@ -42,12 +70,17 @@ export async function getPublicSettings() {
 export type PublicSettings = Awaited<ReturnType<typeof getPublicSettings>>
 
 export async function getCommands() {
-  const rows = await db
-    .select({ command: botCommands, enabled: dashboardCommandSettings.enabled })
-    .from(botCommands)
-    .leftJoin(dashboardCommandSettings, eq(botCommands.name, dashboardCommandSettings.commandName))
-    .orderBy(asc(botCommands.category), asc(botCommands.name))
-  return rows.filter((row) => row.enabled !== false).map((row) => row.command)
+  try {
+    const rows = await db
+      .select({ command: botCommands, enabled: dashboardCommandSettings.enabled })
+      .from(botCommands)
+      .leftJoin(dashboardCommandSettings, eq(botCommands.name, dashboardCommandSettings.commandName))
+      .orderBy(asc(botCommands.category), asc(botCommands.name))
+    return rows.filter((row) => row.enabled !== false).map((row) => row.command)
+  } catch (error) {
+    reportFallback('command list', error)
+    return []
+  }
 }
 
 export async function refreshStats(force = false) {
@@ -135,32 +168,40 @@ export async function refreshStats(force = false) {
 
 export async function getPublicStats(): Promise<PublicStats> {
   const [stats, settings, commands] = await Promise.all([
-    refreshStats(),
+    refreshStats().catch((error) => {
+      reportFallback('stats', error)
+      return null
+    }),
     getSettings(),
     getCommands().then((rows) => rows.length),
   ])
   return {
-    guildCount: stats.guildCount,
-    memberCount: stats.memberCount,
+    guildCount: stats?.guildCount ?? 0,
+    memberCount: stats?.memberCount ?? 0,
     commandCount: commands,
-    botUsername: stats.botUsername,
-    botAvatar: stats.botAvatar,
-    updatedAt: stats.updatedAt?.toISOString() ?? null,
-    connected: Boolean(settings.botTokenEncrypted && stats.updatedAt && !stats.lastError),
+    botUsername: stats?.botUsername ?? null,
+    botAvatar: stats?.botAvatar ?? null,
+    updatedAt: stats?.updatedAt?.toISOString() ?? null,
+    connected: Boolean(settings.botTokenEncrypted && stats?.updatedAt && !stats?.lastError),
   }
 }
 
 export async function getStatsHistory(days = 30) {
   const since = new Date(Date.now() - days * 24 * 60 * 60 * 1000)
-  const rows = await db
-    .select()
-    .from(botStatsHistory)
-    .where(gte(botStatsHistory.recordedAt, since))
-    .orderBy(desc(botStatsHistory.recordedAt))
-    .limit(500)
-  return rows.reverse().map((r) => ({
-    time: r.recordedAt.toISOString(),
-    guilds: r.guildCount,
-    members: r.memberCount,
-  }))
+  try {
+    const rows = await db
+      .select()
+      .from(botStatsHistory)
+      .where(gte(botStatsHistory.recordedAt, since))
+      .orderBy(desc(botStatsHistory.recordedAt))
+      .limit(500)
+    return rows.reverse().map((r) => ({
+      time: r.recordedAt.toISOString(),
+      guilds: r.guildCount,
+      members: r.memberCount,
+    }))
+  } catch (error) {
+    reportFallback('stats history', error)
+    return []
+  }
 }

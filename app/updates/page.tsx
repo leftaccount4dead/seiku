@@ -29,7 +29,12 @@ export default async function UpdatesPage() {
   const now = new Date()
   const [settings, announcements, dashboardPosts] = await Promise.all([
     getPublicSettings(),
-    db.select().from(siteAnnouncements).orderBy(desc(siteAnnouncements.createdAt), desc(siteAnnouncements.id)).limit(100),
+    db
+      .select()
+      .from(siteAnnouncements)
+      .orderBy(desc(siteAnnouncements.createdAt), desc(siteAnnouncements.id))
+      .limit(100)
+      .catch(() => []),
     db
       .select()
       .from(dashboardAnnouncements)
@@ -40,7 +45,8 @@ export default async function UpdatesPage() {
         ),
       )
       .orderBy(desc(dashboardAnnouncements.createdAt), desc(dashboardAnnouncements.id))
-      .limit(100),
+      .limit(100)
+      .catch(() => []),
   ])
 
   const updates: UpdateEntry[] = [

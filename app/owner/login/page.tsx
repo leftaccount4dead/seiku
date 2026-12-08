@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 }
 
 export default async function OwnerLoginPage() {
-  const actor = await getDashboardActor()
+  const actor = await getDashboardActor().catch(() => null)
   if (actor) redirect(actor.isOwner ? '/owner' : '/staff')
   return <LoginForm mode="owner" />
 }
